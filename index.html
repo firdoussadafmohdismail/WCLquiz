@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WCL Cyber Awareness Quiz — 20 Questions</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#111a2e;
+      --text:#e9f0ff;
+      --muted:#a9b9dc;
+      --accent:#6aa6ff;
+      --ok:#27d17c;
+      --bad:#ff4d4d;
+      --warn:#ffcc00;
+      --border:rgba(255,255,255,.14);
+      --shadow: 0 18px 45px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1000px 600px at 10% 10%, rgba(106,166,255,.20), transparent 60%),
+        radial-gradient(900px 500px at 90% 20%, rgba(39,209,124,.16), transparent 55%),
+        radial-gradient(1100px 700px at 50% 90%, rgba(255,77,77,.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      min-height:100vh;
+      padding:24px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .container{
+      width:min(900px, 100%);
+    }
+    .header{
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+      margin-bottom:14px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:7px 12px;
+      border-radius:999px;
+      background: rgba(255,204,0,.12);
+      border: 1px solid rgba(255,204,0,.30);
+      color: var(--warn);
+      font-weight: 800;
+      font-size: 13px;
+    }
+    h1{
+      margin:12px 0 6px;
+      font-size:26px;
+      letter-spacing:.2px;
+    }
+    .sub{
+      margin:0;
+      color:var(--muted);
+      line-height:1.6;
+      font-size:14px;
+    }
+    .row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      margin-top:12px;
+    }
+    .pill{
+      padding:10px 12px;
+      border-radius: 14px;
+      background: rgba(106,166,255,.10);
+      border:1px solid rgba(106,166,255,.22);
+      color:#d8e6ff;
+      font-weight:800;
+      font-size:13px;
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+    .qhead{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      margin-bottom:12px;
+    }
+    .qnum{
+      width:40px; height:40px;
+      border-radius: 14px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      font-weight:900;
+      color:#dfe8ff;
+      flex:0 0 auto;
+    }
+    .qtitle{
+      margin:0;
+      font-size:18px;
+      line-height:1.35;
+      font-weight:900;
+    }
+    .choices{
+      display:grid;
+      gap:10px;
+      margin-top:12px;
+    }
+    .choice{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding:12px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      cursor:pointer;
+      transition: transform .06s ease, background .2s ease;
+      user-select:none;
+    }
+    .choice:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.08);
+    }
+    .choice input{ margin-top:3px; }
+
+    .controls{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:flex-end;
+      margin-top:16px;
+    }
+    button{
+      cursor:pointer;
+      border:0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 900;
+      user-select:none;
+      transition: transform .06s ease, filter .2s ease;
+    }
+    button:active{ transform: translateY(1px) scale(.99); }
+    .btn-primary{
+      background: linear-gradient(180deg, rgba(106,166,255,.95), rgba(106,166,255,.75));
+      color:#061024;
+    }
+    .btn-ghost{
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      color: var(--text);
+    }
+    .btn-disabled{
+      opacity:.55;
+      cursor:not-allowed;
+      filter: grayscale(.2);
+    }
+
+    .feedback{
+      margin-top:14px;
+      padding:14px;
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      display:none;
+    }
+    .fbTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:8px;
+    }
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:900;
+      font-size:12px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+    }
+    .tag.ok{ color: var(--ok); border-color: rgba(39,209,124,.30); background: rgba(39,209,124,.10); }
+    .tag.bad{ color: var(--bad); border-color: rgba(255,77,77,.30); background: rgba(255,77,77,.10); }
+    .why{
+      margin:8px 0 0;
+      color:#dbe6ff;
+      line-height:1.55;
+      font-size:14px;
+    }
+    .muted{ color:var(--muted); font-size:12px; line-height:1.5; }
+
+    .final{
+      display:none;
+      margin-top:14px;
+      padding:16px;
+      border-radius: var(--radius);
+      border:1px solid rgba(39,209,124,.25);
+      background: rgba(39,209,124,.10);
+    }
+    .final h2{ margin:0 0 8px; font-size:20px; }
+    .bigScore{ font-size:18px; font-weight:1000; color: var(--ok); }
+    .appreciation{
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color:#dfe8ff;
+      line-height:1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <span class="badge">🛡️ WCL Cyber Awareness</span>
+      <h1>One-by-One Quiz (20 Questions)</h1>
+      <p class="sub">
+        You will see <b>one question at a time</b>. After you submit, you’ll immediately see <b>Right/Wrong</b> with explanation,
+        then you can move to the next question. Each correct answer = <b>1 point</b>.
+      </p>
+      <div class="row">
+        <div class="pill" id="progress">Question 1 / 20</div>
+        <div class="pill" id="score">Score: 0 / 20</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="qhead">
+        <div class="qnum" id="qnum">1</div>
+        <h2 class="qtitle" id="qtext">Question text</h2>
+      </div>
+
+      <div class="choices" id="choices"></div>
+
+      <div class="controls">
+        <button class="btn-ghost" id="btnRestart" type="button">↻ Restart</button>
+        <button class="btn-primary btn-disabled" id="btnSubmit" type="button" disabled>✅ Submit Answer</button>
+        <button class="btn-primary btn-disabled" id="btnNext" type="button" disabled>➡️ Next</button>
+      </div>
+
+      <div class="feedback" id="feedbackBox">
+        <div class="fbTop">
+          <div style="font-weight:900" id="fbTitle">Feedback</div>
+          <div class="tag" id="fbTag">—</div>
+        </div>
+        <div class="muted" id="fbYour">Your answer: —</div>
+        <div class="muted" id="fbCorrect">Correct answer: —</div>
+        <p class="why" id="fbWhy">Explanation…</p>
+      </div>
+
+      <div class="final" id="finalBox">
+        <h2>Final Score</h2>
+        <div class="bigScore" id="finalScore">Score: 0 / 20</div>
+        <div class="appreciation" id="finalAppreciation"></div>
+        <div class="controls" style="justify-content:flex-start;margin-top:12px;">
+          <button class="btn-primary" id="btnRestart2" type="button">↻ Take Quiz Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      { q:"You receive an email marked “URGENT: Account will be locked in 15 minutes.” What should you do first?",
+        opts:["Click the link quickly to avoid lockout","Reply asking if it’s real","Verify via official channel (known number/portal) before clicking","Forward to everyone as warning"],
+        correct:2,
+        why:"Urgency is a scam tactic. Best move is to slow down and verify through a trusted channel (not the email link)."
+      },
+      { q:"Best practice for passwords is:",
+        opts:["One strong password for everything","Short password that is easy to remember","Unique password for each account + long passphrase","Store passwords in a text file on desktop"],
+        correct:2,
+        why:"Unique, long passphrases reduce risk. Reuse means one breach can unlock many accounts."
+      },
+      { q:"Why is Multi-Factor Authentication (MFA) important?",
+        opts:["It makes login slower, so hackers get bored","It reduces internet speed","It can block account takeover even if password is stolen","It hides your email address from everyone"],
+        correct:2,
+        why:"MFA adds a second step (app/OTP/key). Stolen passwords alone won’t be enough for attackers."
+      },
+      { q:"Safest action on public Wi-Fi during travel is:",
+        opts:["Use public Wi-Fi for office email freely","Use mobile data/hotspot; avoid public Wi-Fi when possible","Disable phone lock screen","Share Wi-Fi password with others"],
+        correct:1,
+        why:"Public Wi-Fi can be fake/monitored. Mobile data is safer. If unavoidable, use a VPN."
+      },
+      { q:"A site looks like your bank but the URL is slightly misspelled. What’s the risk?",
+        opts:["No risk if the logo looks correct","High risk: it may be a fake site to steal credentials","It only affects people using Chrome","It is safe if it loads fast"],
+        correct:1,
+        why:"Logos can be copied. URL/domain is the real identity. Misspelling is a classic phishing sign."
+      },
+      { q:"If you entered your password on a suspicious site, what should you do?",
+        opts:["Do nothing; it’s already done","Immediately change password, enable MFA, and report to IT/security","Uninstall browser","Wait 24 hours to see what happens"],
+        correct:1,
+        why:"Fast response reduces damage. Change password + MFA blocks takeover; reporting helps contain risk."
+      },
+      { q:"What is spear phishing?",
+        opts:["Random mass email scams","Targeted phishing crafted for a specific person using personal details","A virus that spreads via Bluetooth","A secure email method"],
+        correct:1,
+        why:"Spear phishing is personalized and more convincing because attackers research the target."
+      },
+      { q:"A QR code redirects you to a payment/login page. What is the safe move?",
+        opts:["Scan and pay immediately","Assume QR codes are always safe","Check for tampering; prefer official app/known URL","Send the QR to friends"],
+        correct:2,
+        why:"Attackers can replace QR stickers. Verify destination and use trusted payment routes."
+      },
+      { q:"Which attachment is most suspicious in an unexpected email?",
+        opts:["Meeting agenda you requested",".exe or macro-enabled document in an unexpected email","A PDF from your own HR portal","An email signature image"],
+        correct:1,
+        why:"Unexpected executables/macros are a common malware delivery method."
+      },
+      { q:"Ransomware typically means:",
+        opts:["Your computer becomes faster","Files are encrypted and attacker demands payment to restore access","Internet becomes free","Password becomes stronger"],
+        correct:1,
+        why:"Ransomware encrypts files/systems and demands ransom. Backups and safe behavior reduce impact."
+      },
+      { q:"Strong anti-ransomware habit is:",
+        opts:["Use same email for personal and office","Disable updates","Regular backups + avoid unknown downloads/attachments","Share passwords over WhatsApp"],
+        correct:2,
+        why:"Backups reduce damage; safe downloading/email behavior reduces chances of infection."
+      },
+      { q:"Wire fraud often happens when:",
+        opts:["A vendor’s email is hacked and bank details are changed in an invoice","Your printer runs out of ink","Your phone is fully charged","Your laptop is new"],
+        correct:0,
+        why:"Attackers redirect payments by changing bank details. Always verify changes via known contacts."
+      },
+      { q:"Before transferring funds based on an email request, you should:",
+        opts:["Reply OK and transfer quickly","Verify using known phone number/vendor system before transfer","Trust if email uses big font","Transfer smaller amount without verification"],
+        correct:1,
+        why:"Out-of-band verification prevents spoofed or compromised-email instructions."
+      },
+      { q:"Safest practice with USB drives is:",
+        opts:["Plug any found USB to see whose it is","Use unknown USB on office laptop","Avoid unknown USB; scan and encrypt your own drives","Disable antivirus before USB use"],
+        correct:2,
+        why:"Unknown USBs can carry malware. Use trusted drives, scan them, and encrypt sensitive data."
+      },
+      { q:"HTTPS padlock means:",
+        opts:["Website is definitely trustworthy","Connection is encrypted, but the site can still be fake","No one can ever hack you","It blocks phishing automatically"],
+        correct:1,
+        why:"HTTPS encrypts traffic, but attackers can also use HTTPS. Always check the domain and context."
+      },
+      { q:"A strong sign of a malicious link is:",
+        opts:["Long/strange URL or mismatched domain","It contains your name","It arrives in the morning","It uses punctuation"],
+        correct:0,
+        why:"Domain mismatch, URL shorteners, and odd strings are common phishing indicators."
+      },
+      { q:"Mobile security best practice is:",
+        opts:["Install apps from any website","Keep OS/apps updated and review permissions","Turn off screen lock","Use public charging ports freely"],
+        correct:1,
+        why:"Updates patch vulnerabilities; permissions reduce misuse; screen lock adds protection."
+      },
+      { q:"If an employee reports a suspicious email, best reaction is:",
+        opts:["Scold them for wasting time","Ignore unless damage occurs","Appreciate early reporting and notify IT/security","Forward to everyone without checking"],
+        correct:2,
+        why:"Early reporting helps containment and builds a healthy security culture."
+      },
+      { q:"What reduces risk most when busy and under pressure?",
+        opts:["Act immediately on urgent requests","Slow down, verify identity, confirm via trusted channel","Trust unknown attachments","Disable MFA to save time"],
+        correct:1,
+        why:"Most attacks rely on haste. Slowing down + verification blocks many incidents."
+      },
+      { q:"Best single habit for WCL executives from tomorrow is:",
+        opts:["Reuse passwords for convenience","Click first, think later","Enable MFA and verify financial/data requests by call","Share OTP with trusted colleagues"],
+        correct:2,
+        why:"MFA + verification prevents account takeover and fraud. Never share OTPs."
+      }
+    ];
+
+    let idx = 0;
+    let score = 0;
+    let selected = null;
+    let locked = false;
+
+    const qnum = document.getElementById("qnum");
+    const qtext = document.getElementById("qtext");
+    const choices = document.getElementById("choices");
+    const progress = document.getElementById("progress");
+    const scoreEl = document.getElementById("score");
+
+    const btnSubmit = document.getElementById("btnSubmit");
+    const btnNext = document.getElementById("btnNext");
+    const btnRestart = document.getElementById("btnRestart");
+    const btnRestart2 = document.getElementById("btnRestart2");
+
+    const feedbackBox = document.getElementById("feedbackBox");
+    const fbTag = document.getElementById("fbTag");
+    const fbYour = document.getElementById("fbYour");
+    const fbCorrect = document.getElementById("fbCorrect");
+    const fbWhy = document.getElementById("fbWhy");
+    const finalBox = document.getElementById("finalBox");
+    const finalScore = document.getElementById("finalScore");
+    const finalAppreciation = document.getElementById("finalAppreciation");
+
+    function setButtonState(btn, enabled){
+      btn.disabled = !enabled;
+      btn.classList.toggle("btn-disabled", !enabled);
+    }
+
+    function updateTop(){
+      progress.textContent = `Question ${idx+1} / ${questions.length}`;
+      scoreEl.textContent = `Score: ${score} / ${questions.length}`;
+    }
+
+    function renderQuestion(){
+      locked = false;
+      selected = null;
+      feedbackBox.style.display = "none";
+      finalBox.style.display = "none";
+
+      const item = questions[idx];
+      qnum.textContent = (idx+1);
+      qtext.textContent = item.q;
+      choices.innerHTML = "";
+
+      item.opts.forEach((opt, oi) => {
+        const label = document.createElement("label");
+        label.className = "choice";
+        label.innerHTML = `
+          <input type="radio" name="opt" value="${oi}">
+          <div>${opt}</div>
+        `;
+        label.addEventListener("click", () => {
+          if (locked) return;
+          selected = oi;
+          setButtonState(btnSubmit, true);
+        });
+        choices.appendChild(label);
+      });
+
+      setButtonState(btnSubmit, false);
+      setButtonState(btnNext, false);
+      updateTop();
+    }
+
+    function appreciationTextFor(score){
+      const total = questions.length;
+      const pct = Math.round((score/total)*100);
+      if(score === total) return `🏆 Outstanding! ${pct}% — Perfect score. Calm, verification-first mindset. Excellent executive cyber judgment.`;
+      if(score >= 17) return `🌟 Excellent! ${pct}% — Very strong awareness. Keep practicing URL checks + verify financial requests + MFA everywhere.`;
+      if(score >= 13) return `✅ Good job! ${pct}% — Solid foundation. Focus on slowing down under urgency and reporting early.`;
+      if(score >= 9) return `👍 Fair attempt! ${pct}% — You’re on track. Biggest upgrade: verify identity via known channels and avoid unknown links/attachments.`;
+      return `💡 Thanks for participating! ${pct}% — Re-try the quiz using explanations. Awareness + practice quickly improves safety.`;
+    }
+
+    function submitAnswer(){
+      if (selected === null || locked) return;
+      locked = true;
+
+      const item = questions[idx];
+      const isCorrect = selected === item.correct;
+      if (isCorrect) score += 1;
+
+      // Lock radios
+      document.querySelectorAll('input[name="opt"]').forEach(r => r.disabled = true);
+
+      // Feedback
+      feedbackBox.style.display = "block";
+      fbTag.className = "tag " + (isCorrect ? "ok" : "bad");
+      fbTag.textContent = isCorrect ? "✅ Correct (+1)" : "❌ Wrong (+0)";
+      fbYour.textContent = `Your answer: ${item.opts[selected]}`;
+      fbCorrect.textContent = `Correct answer: ${item.opts[item.correct]}`;
+      fbWhy.textContent = `Why: ${item.why}`;
+
+      // Buttons
+      setButtonState(btnSubmit, false);
+      setButtonState(btnNext, true);
+      updateTop();
+    }
+
+    function nextQuestion(){
+      if (!locked) return;
+      idx++;
+      if (idx >= questions.length){
+        // show final
+        feedbackBox.style.display = "none";
+        finalBox.style.display = "block";
+        finalScore.textContent = `Score: ${score} / ${questions.length}`;
+        finalAppreciation.textContent = appreciationTextFor(score);
+
+        // Disable buttons
+        setButtonState(btnSubmit, false);
+        setButtonState(btnNext, false);
+        return;
+      }
+      renderQuestion();
+    }
+
+    function restart(){
+      idx = 0;
+      score = 0;
+      renderQuestion();
+      updateTop();
+    }
+
+    btnSubmit.addEventListener("click", submitAnswer);
+    btnNext.addEventListener("click", nextQuestion);
+    btnRestart.addEventListener("click", restart);
+    if (btnRestart2) btnRestart2.addEventListener("click", restart);
+
+    renderQuestion();
+  </script>
+</body>
+</html>
